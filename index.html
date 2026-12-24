@@ -3,82 +3,942 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYBERNEX | Cybersecurity Intelligence</title>
+<title>CYBERNEX 2.0 | Cybersecurity Platform</title>
+
 <style>
-:root{--bg:#07111f;--panel:#0d1b2b;--panel2:#102238;--line:#1d3850;--text:#e8f2ff;--muted:#91a8bf;--cyan:#35d7f2;--green:#4be0a1;--red:#ff647c;--yellow:#ffd166}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102c43 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07111fee;backdrop-filter:blur(12px);z-index:5}
-.logo{font-size:23px;font-weight:800;letter-spacing:2px}.logo span{color:var(--cyan)}.badge{color:var(--green);font-size:12px;border:1px solid #286b58;padding:6px 10px;border-radius:20px}
-.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 70px)}aside{padding:24px 14px;border-right:1px solid var(--line)}aside button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:13px;border-radius:9px;margin:4px 0;cursor:pointer;font-size:14px}aside button.active,aside button:hover{background:var(--panel2);color:var(--cyan)}main{padding:30px 4%;max-width:1500px;width:100%;margin:auto}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}h1{font-size:30px;margin:7px 0}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0 0 25px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0a1725);border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px}.stat{font-size:27px;font-weight:750;margin:8px 0}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{width:100%;background:#071421;border:1px solid var(--line);color:var(--text);padding:13px;border-radius:9px;outline:none}.field:focus{border-color:var(--cyan)}.btn{border:0;background:var(--cyan);color:#04111a;font-weight:bold;padding:12px 17px;border-radius:9px;cursor:pointer}.btn.secondary{background:#19334a;color:var(--text);border:1px solid var(--line)}.btn:hover{filter:brightness(1.1)}.tool{display:none}.tool.active{display:block}.result{margin-top:15px;padding:14px;border-radius:9px;background:#071421;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.good{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}.meter{height:8px;background:#203448;border-radius:9px;overflow:hidden;margin:12px 0}.meter span{display:block;height:100%;width:0;background:var(--green);transition:.3s}.table{width:100%;border-collapse:collapse}.table td,.table th{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}.table th{color:var(--muted)}.footer{color:var(--muted);font-size:12px;margin-top:28px}.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--muted);font-size:11px}.quick{display:flex;justify-content:space-between;gap:10px;align-items:center}.hero{padding:24px;background:linear-gradient(110deg,#10314a,#0c1d30);border:1px solid #24506b;border-radius:16px;margin-bottom:18px}.hero strong{color:var(--cyan)}@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}aside button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr 1fr}main{padding:22px 4%}}@media(max-width:520px){.grid{grid-template-columns:1fr}header{padding:14px 4%}h1{font-size:25px}}
+:root {
+    --bg: #071321;
+    --panel: #102338;
+    --border: #213b52;
+    --text: #eaf4ff;
+    --muted: #9aadc1;
+    --cyan: #36d9ef;
+    --green: #53dfad;
+    --yellow: #f4c66e;
+    --red: #ff7187;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at top right,#12324a,transparent 45%),var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #081522;
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 12px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+nav button.active,
+nav button:hover {
+    background: #102b40;
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+.subtitle {
+    color: var(--muted);
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 14px;
+    margin: 18px 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.card h2 {
+    color: var(--cyan);
+    font-size: 26px;
+}
+
+input {
+    width: 100%;
+    background: #071522;
+    border: 1px solid #29445b;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--cyan);
+}
+
+.action {
+    background: var(--cyan);
+    color: #06202a;
+    border: none;
+    padding: 13px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.action:hover {
+    opacity: .85;
+}
+
+.result {
+    background: #071522;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.good { color: var(--green); }
+.warn { color: var(--yellow); }
+.bad { color: var(--red); }
+
+.muted {
+    color: var(--muted);
+}
+
+.bar {
+    height: 9px;
+    background: #24384b;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--cyan);
+}
+
+@media(max-width:750px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width:450px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">CYBER<span>NEX</span></div><div class="badge">● LOCAL DEMO MODE</div></header>
-<div class="layout">
-<aside>
-<button class="active" data-page="overview">▦ &nbsp; Overview</button>
-<button data-page="website">◎ &nbsp; Website Checker</button>
-<button data-page="phishing">⌁ &nbsp; Phishing Detector</button>
-<button data-page="password">▣ &nbsp; Password Analyzer</button>
-<button data-page="ip">⌖ &nbsp; IP Intelligence</button>
-<button data-page="assistant">✧ &nbsp; AI Security Assistant</button>
-<button data-page="history">◷ &nbsp; Scan History</button>
-</aside>
+
+<header>
+
+<div class="brand">CYBER<span>NEX</span> 2.0</div>
+
+<nav>
+<button class="active" onclick="showPage('overview',this)">Overview</button>
+<button onclick="showPage('website',this)">Website Checker</button>
+<button onclick="showPage('phishing',this)">Phishing Detector</button>
+<button onclick="showPage('ip',this)">IP Intelligence</button>
+<button onclick="showPage('password',this)">Password Checker</button>
+<button onclick="showPage('subdomain',this)">Subdomain Discovery</button>
+<button onclick="showPage('assistant',this)">AI Assistant</button>
+<button onclick="showPage('history',this)">History</button>
+</nav>
+
+</header>
+
 <main>
-<section id="overview" class="tool active">
-<div class="eyebrow">Security operations center</div><h1>Cybersecurity Overview</h1><p class="sub">A practical starter dashboard for learning about common online security risks.</p>
-<div class="hero"><div class="eyebrow">Welcome to CYBERNEX</div><h2>Understand risks. Make safer decisions.</h2><p class="muted">Run a URL risk check, review password strength, or look up your public IP information.</p><strong>Tip:</strong> Start with the Phishing Detector to inspect a suspicious link.</div>
-<div class="grid">
-<div class="card"><div class="muted">Tools available</div><div class="stat">5</div><div class="muted">Browser-based checks</div></div>
-<div class="card"><div class="muted">Saved scan records</div><div class="stat" id="scanCount">0</div><div class="muted">Stored in this browser</div></div>
-<div class="card"><div class="muted">Backend status</div><div class="stat" style="font-size:20px;color:var(--yellow)">Not connected</div><div class="muted">Frontend-only GitHub Pages build</div></div>
+
+<!-- DASHBOARD -->
+
+<section id="overview" class="page active">
+
+<h1>Cybersecurity Dashboard</h1>
+
+<p class="subtitle">
+Welcome to CYBERNEX Security Intelligence Platform.
+</p>
+
+<div class="panel">
+
+<h2>Start Security Analysis</h2>
+
+<input id="quick" placeholder="Enter domain, URL or IP address">
+
+<button class="action" onclick="quickScan()">
+Analyse Target →
+</button>
+
 </div>
-<div class="card"><h2>Quick actions</h2><div class="row"><button class="btn" onclick="showPage('phishing')">Check a URL</button><button class="btn secondary" onclick="showPage('password')">Test password strength</button><button class="btn secondary" onclick="showPage('ip')">My public IP</button></div></div>
+
+<div class="cards">
+
+<div class="card">
+<p class="muted">Total Checks</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card">
+<p class="muted">DNS Scanner</p>
+<h2>Ready</h2>
+</div>
+
+<div class="card">
+<p class="muted">URL Detector</p>
+<h2>Ready</h2>
+</div>
+
+<div class="card">
+<p class="muted">IP Intelligence</p>
+<h2>Ready</h2>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>Recent Activity</h2>
+<div id="recent" class="muted">No activity yet.</div>
+</div>
+
 </section>
-<section id="website" class="tool">
-<div class="eyebrow">Website analysis</div><h1>Website Checker</h1><p class="sub">Checks URL format and a few visible risk indicators. It does not perform a server-side vulnerability scan.</p>
-<div class="card"><h2>Enter website address</h2><input id="siteUrl" class="field" placeholder="https://example.com"><br><br><button class="btn" onclick="checkWebsite()">Analyze website</button><div id="siteResult" class="result" hidden></div></div>
+
+
+<!-- WEBSITE CHECKER -->
+
+<section id="website" class="page">
+
+<h1>Website Checker</h1>
+
+<p class="subtitle">Check public DNS records of a domain.</p>
+
+<div class="panel">
+
+<input id="domain" placeholder="example.com">
+
+<button class="action" onclick="checkWebsite()">
+Check Website
+</button>
+
+<div id="websiteResult"></div>
+
+</div>
+
 </section>
-<section id="phishing" class="tool">
-<div class="eyebrow">Link safety</div><h1>Phishing Detector</h1><p class="sub">A heuristic check that flags suspicious URL patterns. It cannot guarantee that a link is safe or malicious.</p>
-<div class="card"><h2>Inspect a link</h2><input id="phishUrl" class="field" placeholder="Paste a URL to inspect"><br><br><button class="btn" onclick="checkPhishing()">Analyze URL</button><div id="phishResult" class="result" hidden></div></div>
+
+
+<!-- PHISHING DETECTOR -->
+
+<section id="phishing" class="page">
+
+<h1>Phishing Detector</h1>
+
+<p class="subtitle">
+Identify common suspicious URL patterns.
+</p>
+
+<div class="panel">
+
+<input id="url" placeholder="https://example.com/login">
+
+<button class="action" onclick="checkPhishing()">
+Analyze URL
+</button>
+
+<div id="phishingResult"></div>
+
+</div>
+
 </section>
-<section id="password" class="tool">
-<div class="eyebrow">Credential hygiene</div><h1>Password Analyzer</h1><p class="sub">Evaluates length and character variety locally. Your password is not sent to a server or saved.</p>
-<div class="card"><h2>Test password strength</h2><input id="passwordInput" type="password" class="field" placeholder="Enter a sample password" autocomplete="off" oninput="analyzePassword()"><div class="meter"><span id="strengthBar"></span></div><div id="passwordResult" class="muted">Type a password to see the analysis.</div></div>
+
+
+<!-- IP INTELLIGENCE -->
+
+<section id="ip" class="page">
+
+<h1>IP Intelligence</h1>
+
+<p class="subtitle">Retrieve public IP information.</p>
+
+<div class="panel">
+
+<input id="ipAddress" placeholder="8.8.8.8">
+
+<button class="action" onclick="checkIP()">
+Lookup IP
+</button>
+
+<div id="ipResult"></div>
+
+</div>
+
 </section>
-<section id="ip" class="tool">
-<div class="eyebrow">Network information</div><h1>IP Intelligence</h1><p class="sub">Looks up your public IP and approximate network location using a third-party public service.</p>
-<div class="card"><h2>Public IP lookup</h2><button class="btn" onclick="lookupIP()">Find my public IP</button><div id="ipResult" class="result" hidden></div><p class="muted">Your public IP can reveal approximate network location. Avoid sharing the result publicly.</p></div>
+
+
+<!-- PASSWORD CHECKER -->
+
+<section id="password" class="page">
+
+<h1>Password Strength Checker</h1>
+
+<div class="panel">
+
+<input id="password" type="password"
+placeholder="Enter a sample password">
+
+<button class="action" onclick="checkPassword()">
+Check Strength
+</button>
+
+<div class="bar">
+<span id="strengthBar"></span>
+</div>
+
+<h2 id="strengthText">Waiting for input</h2>
+
+<p class="muted" id="passwordAdvice"></p>
+
+<p class="muted">
+Use a made-up password for testing. Never enter a real password.
+</p>
+
+</div>
+
 </section>
-<section id="assistant" class="tool">
-<div class="eyebrow">Security guidance</div><h1>AI Security Assistant</h1><p class="sub">Starter rule-based assistant. This is not connected to a generative AI model yet.</p>
-<div class="card"><h2>Ask a security question</h2><div class="row"><input id="question" class="field" style="flex:1" placeholder="Example: How do I identify a phishing email?"><button class="btn" onclick="askAssistant()">Ask</button></div><div id="answer" class="result" hidden></div></div>
+
+
+<!-- SUBDOMAIN DISCOVERY -->
+
+<section id="subdomain" class="page">
+
+<h1>Subdomain Discovery</h1>
+
+<p class="subtitle">
+Discover hostnames from public certificate records.
+</p>
+
+<div class="panel">
+
+<input id="subdomainInput" placeholder="example.com">
+
+<button class="action" onclick="findSubdomains()">
+Discover Subdomains
+</button>
+
+<div id="subdomainResult"></div>
+
+</div>
+
 </section>
-<section id="history" class="tool">
-<div class="eyebrow">Activity log</div><h1>Scan History</h1><p class="sub">Records are stored only in this browser using local storage.</p>
-<div class="card"><div class="quick"><h2>Recent checks</h2><button class="btn secondary" onclick="clearHistory()">Clear history</button></div><div id="historyList"></div><br><button class="btn" onclick="downloadReport()">Download report</button></div>
+
+
+<!-- SECURITY ASSISTANT -->
+
+<section id="assistant" class="page">
+
+<h1>Security Assistant</h1>
+
+<div class="panel">
+
+<p class="subtitle">
+Ask questions about cybersecurity.
+</p>
+
+<input id="question"
+placeholder="How can I protect my website?">
+
+<button class="action" onclick="askAssistant()">
+Ask Assistant
+</button>
+
+<div class="result" id="answer">
+Your security assistant is ready.
+</div>
+
+</div>
+
 </section>
-<div class="footer">CYBERNEX learning project • Browser-based checks are indicative only. Do not use this tool as a substitute for professional security testing.</div>
-</main></div>
+
+
+<!-- HISTORY -->
+
+<section id="history" class="page">
+
+<h1>Scan History</h1>
+
+<div class="panel">
+
+<button class="action" onclick="clearHistory()">
+Clear History
+</button>
+
+<div id="historyResult"></div>
+
+</div>
+
+</section>
+
+</main>
+
 <script>
-const $=id=>document.getElementById(id);
-function showPage(page){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')renderHistory();}
-document.querySelectorAll('aside button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function getHistory(){try{return JSON.parse(localStorage.getItem('cybernexHistory')||'[]')}catch(e){return []}}
-function saveRecord(type,target,result){let h=getHistory();h.unshift({time:new Date().toLocaleString(),type,target,result});localStorage.setItem('cybernexHistory',JSON.stringify(h.slice(0,50)));updateCount();}
-function updateCount(){$('scanCount').textContent=getHistory().length}updateCount();
-function validUrl(raw){try{let u=new URL(raw.includes('://')?raw:'https://'+raw);return ['http:','https:'].includes(u.protocol)?u:null}catch(e){return null}}
-function checkWebsite(){let raw=$('siteUrl').value.trim(),u=validUrl(raw),out=$('siteResult');out.hidden=false;if(!u){out.innerHTML='<span class="bad">Please enter a valid website address.</span>';return}
-let notes=[];if(u.protocol!=='https:')notes.push('Uses HTTP rather than HTTPS.');if(u.hostname.includes('@'))notes.push('Contains an unusual @ character in hostname.');if(u.hostname.split('.').length>4)notes.push('Has an unusually long subdomain structure.');if(u.hostname.startsWith('xn--')||u.hostname.includes('.xn--'))notes.push('Uses an internationalized/punycode domain; verify spelling carefully.');let msg=notes.length?notes.map(x=>'• '+x).join('<br>'):'No basic URL-format warning found.';out.innerHTML='<b>'+u.hostname+'</b><br>'+msg+'<br><br><span class="warn">Limit:</span> This page cannot inspect TLS certificates, server headers, malware, or vulnerabilities. A clean result does not mean the site is safe.';saveRecord('Website check',u.href,notes.length?'Warnings found':'No basic warning');}
-function checkPhishing(){let raw=$('phishUrl').value.trim(),u=validUrl(raw),out=$('phishResult');out.hidden=false;if(!u){out.innerHTML='<span class="bad">Enter a valid URL, including a domain name.</span>';return}
-let flags=[],host=u.hostname.toLowerCase(),all=u.href.toLowerCase();if(u.protocol!=='https:')flags.push('The link does not use HTTPS.');if(/\\d{1,3}(\\.\\d{1,3}){3}/.test(host))flags.push('The hostname is an IP address rather than a normal domain.');if(host.includes('xn--'))flags.push('The domain uses punycode, which can disguise lookalike characters.');if(host.split('.').length>4)flags.push('Many subdomains are present.');if((all.match(/-/g)||[]).length>=4)flags.push('Several hyphens appear in the URL.');if(/login|verify|wallet|password|urgent|account|secure|bonus|claim|gift/i.test(all))flags.push('Contains words commonly used in social-engineering links.');if(u.username||u.password)flags.push('Contains credentials before the hostname.');let verdict=flags.length>=3?'High caution':flags.length?'Review carefully':'No obvious pattern flagged';let cls=flags.length>=3?'bad':flags.length?'warn':'good';out.innerHTML='<b class="'+cls+'">'+verdict+'</b><br>'+(flags.length?flags.map(f=>'• '+f).join('<br>'):'No common suspicious pattern detected by these simple rules.')+'<br><br><b>Important:</b> This is not a reputation or malware database lookup. Never enter passwords or payment details after following an unexpected link.';saveRecord('Phishing check',u.href,verdict);}
-function analyzePassword(){let p=$('passwordInput').value,score=0,notes=[];if(!p){$('passwordResult').textContent='Type a password to see the analysis.';$('strengthBar').style.width='0';return}if(p.length>=12)score+=2;else if(p.length>=8)score++;else notes.push('Use at least 12 characters.');if(/[a-z]/.test(p))score++;if(/[A-Z]/.test(p))score++;if(/\\d/.test(p))score++;if(/[^A-Za-z0-9]/.test(p))score++;if(/(.)\\1{2,}/.test(p)) {score--;notes.push('Avoid repeated characters.')}if(/password|qwerty|123456|admin/i.test(p)){score=0;notes.push('Avoid common words and sequences.')}score=Math.max(0,Math.min(6,score));let labels=['Very weak','Weak','Fair','Good','Strong','Very strong','Very strong'];$('strengthBar').style.width=(score/6*100)+'%';$('strengthBar').style.background=score<2?'var(--red)':score<4?'var(--yellow)':'var(--green)';$('passwordResult').innerHTML='<b>'+labels[score]+'</b><br>'+ (notes.length?notes.join('<br>'):'Good variety. Use a unique password for every account.')+'<br><span class="muted">This estimate does not check leaked-password databases.</span>';}
-async function lookupIP(){let out=$('ipResult');out.hidden=false;out.textContent='Looking up public IP…';try{let r=await fetch('https://ipapi.co/json/');if(!r.ok)throw Error('Lookup service unavailable');let d=await r.json();out.innerHTML='<b>Public IP:</b> '+(d.ip||'Unavailable')+'<br><b>City:</b> '+(d.city||'Unknown')+'<br><b>Region:</b> '+(d.region||'Unknown')+'<br><b>Country:</b> '+(d.country_name||'Unknown')+'<br><b>Network provider:</b> '+(d.org||'Unknown')+'<br><br><span class="muted">Location is approximate and may identify your ISP or VPN exit point, not your exact address.</span>';saveRecord('IP lookup',d.ip||'Public IP','Lookup completed');}catch(e){out.textContent='Could not retrieve IP information. Check your internet connection or try again later.';}}
-function askAssistant(){let q=$('question').value.trim().toLowerCase(),a='';if(!q){a='Please enter a question.'}else if(/phish|suspicious link|url/.test(q))a='Do not open unexpected links. Check the exact domain spelling, avoid shortened links from unknown senders, and verify through the company’s official app or website.';else if(/password/.test(q))a='Use a unique password of 12–16+ characters, enable multi-factor authentication, and use a reputable password manager. Never reuse passwords.';else if(/email|attachment/.test(q))a='Check the full sender address, unexpected urgency, links, and attachments. Confirm unusual requests using a separate trusted channel.';else if(/wifi|network|router/.test(q))a='Use WPA2-AES or WPA3, change the router admin password, update firmware, and disable WPS if it is not needed.';else if(/malware|virus/.test(q))a='Keep your operating system updated, use reputable endpoint protection, and avoid running unknown files. Disconnect a suspected infected device from the network and seek trusted support.';else if(/https|certificate/.test(q))a='HTTPS encrypts the connection but does not prove a website is trustworthy. Check the domain itself and verify the organization independently.';else a='I can help with phishing links, password hygiene, suspicious emails, Wi-Fi security, malware precautions, and HTTPS. Ask about one of these topics.';$('answer').hidden=false;$('answer').textContent=a;}
-function renderHistory(){let h=getHistory();$('historyList').innerHTML=h.length?'<table class="table"><tr><th>Time</th><th>Check</th><th>Target</th><th>Result</th></tr>'+h.map(x=>'<tr><td>'+escapeHtml(x.time)+'</td><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.target)+'</td><td>'+escapeHtml(x.result)+'</td></tr>').join('')+'</table>':'<p class="muted">No checks yet. Run a tool to create a record.</p>'}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function clearHistory(){if(confirm('Clear all locally saved scan history?')){localStorage.removeItem('cybernexHistory');renderHistory();updateCount();}}
-function downloadReport(){let rows=getHistory(),content='CYBERNEX SECURITY ACTIVITY REPORT\\nGenerated: '+new Date().toLocaleString()+'\\n\\n'+(rows.length?rows.map(x=>`${x.time} | ${x.type} | ${x.target} | ${x.result}`).join('\\n'):'No scan records.');let blob=new Blob([content],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cybernex-report.txt';a.click();URL.revokeObjectURL(a.href);}
+
+let historyData = JSON.parse(
+    localStorage.getItem("cybernex_history") || "[]"
+);
+
+function showPage(id,button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function saveHistory(type,target) {
+
+    historyData.unshift({
+        type,
+        target,
+        time:new Date().toLocaleString()
+    });
+
+    historyData = historyData.slice(0,50);
+
+    localStorage.setItem(
+        "cybernex_history",
+        JSON.stringify(historyData)
+    );
+
+    renderHistory();
+
+}
+
+function renderHistory() {
+
+    document.getElementById("total").textContent =
+        historyData.length;
+
+    let html = historyData.map(item => `
+        <div class="row">
+            <span>${escapeHTML(item.target)}</span>
+            <span class="muted">${escapeHTML(item.type)}</span>
+        </div>
+    `).join("");
+
+    document.getElementById("historyResult").innerHTML =
+        html || "No activity yet.";
+
+    document.getElementById("recent").innerHTML =
+        html.slice(0,1500) || "No activity yet.";
+
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+function validDomain(domain) {
+    return /^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(domain);
+}
+
+
+// WEBSITE CHECKER
+
+async function checkWebsite() {
+
+    let domain = document.getElementById("domain").value.trim();
+
+    let output = document.getElementById("websiteResult");
+
+    if(!validDomain(domain)) {
+        output.innerHTML = "<p class='bad'>Enter a valid domain.</p>";
+        return;
+    }
+
+    output.innerHTML = "Scanning public DNS records...";
+
+    try {
+
+        let types = [1,28,15,2];
+
+        let labels = ["A Records","AAAA Records","MX Records","NS Records"];
+
+        let responses = await Promise.all(types.map(type =>
+            fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${type}`)
+                .then(r => r.json())
+        ));
+
+        output.innerHTML = responses.map((data,i) => {
+
+            let answers = data.Answer || [];
+
+            return `
+                <div class="result">
+                <h3>${labels[i]}</h3>
+                ${answers.length ? answers.map(a =>
+                    `<div class="row">
+                        <span>${escapeHTML(a.type)}</span>
+                        <span>${escapeHTML(a.data)}</span>
+                    </div>`
+                ).join("") : "<p class='muted'>No records returned.</p>"}
+                </div>
+            `;
+
+        }).join("");
+
+        saveHistory("DNS Check",domain);
+
+    } catch(error) {
+
+        output.innerHTML =
+            "<p class='bad'>DNS lookup failed.</p>";
+
+    }
+
+}
+
+
+// PHISHING DETECTOR
+
+function checkPhishing() {
+
+    let input = document.getElementById("url").value.trim();
+
+    let output = document.getElementById("phishingResult");
+
+    let url;
+
+    try {
+        url = new URL(
+            input.includes("://") ? input : "https://" + input
+        );
+    } catch {
+        output.innerHTML = "<p class='bad'>Invalid URL.</p>";
+        return;
+    }
+
+    let checks = [];
+
+    checks.push({
+        name:"HTTPS",
+        safe:url.protocol === "https:",
+        message:"Check whether the connection uses HTTPS."
+    });
+
+    checks.push({
+        name:"IP hostname",
+        safe:!/^(\d{1,3}\.){3}\d{1,3}$/.test(url.hostname),
+        message:"The URL uses an IP address instead of a domain."
+    });
+
+    checks.push({
+        name:"URL length",
+        safe:input.length < 120,
+        message:"The URL is unusually long."
+    });
+
+    checks.push({
+        name:"Hostname format",
+        safe:!url.hostname.includes("@") &&
+             !url.hostname.toLowerCase().includes("xn--"),
+        message:"Inspect unusual hostname formatting."
+    });
+
+    let warnings = checks.filter(c => !c.safe).length;
+
+    output.innerHTML = `
+        <div class="result">
+        <h2 class="${warnings ? 'warn':'good'}">
+            ${warnings} warning sign(s)
+        </h2>
+
+        ${checks.map(c => `
+            <div class="row">
+                <span>${c.name}</span>
+                <span class="${c.safe?'good':'warn'}">
+                    ${c.safe?'Passed':'Warning'}
+                </span>
+            </div>
+        `).join("")}
+
+        <p class="muted">
+        This is a basic heuristic check, not a malware detection service.
+        A clean result does not guarantee safety.
+        </p>
+        </div>
+    `;
+
+    saveHistory("URL Review",url.href);
+
+}
+
+
+// IP INTELLIGENCE
+
+async function checkIP() {
+
+    let ip = document.getElementById("ipAddress").value.trim();
+
+    let output = document.getElementById("ipResult");
+
+    if(!ip) {
+        output.innerHTML = "Enter an IP address.";
+        return;
+    }
+
+    output.innerHTML = "Retrieving IP information...";
+
+    try {
+
+        let response = await fetch(
+            "https://ipwho.is/" + encodeURIComponent(ip)
+        );
+
+        let data = await response.json();
+
+        if(!data.success) {
+            throw new Error("Lookup failed");
+        }
+
+        let details = {
+            IP:data.ip,
+            Country:data.country,
+            Region:data.region,
+            City:data.city,
+            ISP:data.connection?.isp,
+            Organisation:data.connection?.org,
+            Timezone:data.timezone?.id
+        };
+
+        output.innerHTML = `
+            <div class="result">
+            <h2>IP Information</h2>
+
+            ${Object.entries(details).map(([key,value]) => `
+                <div class="row">
+                    <span>${key}</span>
+                    <span>${escapeHTML(value)}</span>
+                </div>
+            `).join("")}
+
+            </div>
+        `;
+
+        saveHistory("IP Lookup",ip);
+
+    } catch(error) {
+
+        output.innerHTML =
+            "<p class='bad'>IP lookup failed.</p>";
+
+    }
+
+}
+
+
+// PASSWORD CHECKER
+
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+
+    if(!password) return;
+
+    let score = 0;
+
+    if(password.length >= 12) score++;
+    if(password.length >= 16) score++;
+    if(/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+    if(/[0-9]/.test(password)) score++;
+    if(/[^A-Za-z0-9]/.test(password)) score++;
+
+    let levels = [
+        "Very Weak",
+        "Weak",
+        "Fair",
+        "Good",
+        "Strong",
+        "Very Strong"
+    ];
+
+    document.getElementById("strengthText").textContent =
+        levels[score];
+
+    document.getElementById("strengthBar").style.width =
+        (score/5*100) + "%";
+
+    document.getElementById("passwordAdvice").textContent =
+        password.length < 12
+        ? "Use at least 12 characters."
+        : "Use a unique password for every account.";
+
+}
+
+
+// SUBDOMAIN DISCOVERY
+
+async function findSubdomains() {
+
+    let domain = document.getElementById("subdomainInput").value.trim();
+
+    let output = document.getElementById("subdomainResult");
+
+    if(!validDomain(domain)) {
+        output.innerHTML = "<p class='bad'>Enter a valid domain.</p>";
+        return;
+    }
+
+    output.innerHTML = "Searching public certificate records...";
+
+    try {
+
+        let response = await fetch(
+            "https://crt.sh/?q=%25." +
+            encodeURIComponent(domain) +
+            "&output=json"
+        );
+
+        if(!response.ok) throw new Error("Service unavailable");
+
+        let data = await response.json();
+
+        let names = [...new Set(
+            data.flatMap(item =>
+                (item.name_value || "").split("\n")
+            ).map(name => name.trim().replace(/^\*\./,""))
+            .filter(name =>
+                name === domain || name.endsWith("." + domain)
+            )
+        )].sort();
+
+        output.innerHTML = `
+            <div class="result">
+            <h2>${names.length} hostnames found</h2>
+
+            ${names.length ? names.map(name =>
+                `<div class="row">${escapeHTML(name)}</div>`
+            ).join("") : "No records found."}
+
+            </div>
+        `;
+
+        saveHistory("Subdomain Discovery",domain);
+
+    } catch(error) {
+
+        output.innerHTML =
+            "<p class='bad'>Public certificate lookup unavailable.</p>";
+
+    }
+
+}
+
+
+// SECURITY ASSISTANT
+
+function askAssistant() {
+
+    let question = document.getElementById("question")
+        .value.toLowerCase();
+
+    let answer = "Keep your software updated, use unique passwords, enable MFA and avoid unexpected links.";
+
+    if(question.includes("phishing")) {
+
+        answer =
+        "Avoid unexpected links. Check the exact domain name. Never enter passwords through suspicious messages.";
+
+    }
+
+    else if(question.includes("password")) {
+
+        answer =
+        "Use unique passwords of at least 12-16 characters. Use a password manager and enable multi-factor authentication.";
+
+    }
+
+    else if(question.includes("website")) {
+
+        answer =
+        "Use HTTPS, update your website software, enable MFA for administrators, create backups and monitor access logs.";
+
+    }
+
+    else if(question.includes("https") || question.includes("ssl")) {
+
+        answer =
+        "HTTPS encrypts communication between your browser and the website. However, HTTPS alone does not prove that a website is trustworthy.";
+
+    }
+
+    else if(question.includes("mfa") || question.includes("2fa")) {
+
+        answer =
+        "Enable multi-factor authentication. Authenticator apps and passkeys are good options where supported.";
+
+    }
+
+    document.getElementById("answer").textContent = answer;
+
+}
+
+
+// QUICK ANALYSIS
+
+function quickScan() {
+
+    let value = document.getElementById("quick").value.trim();
+
+    if(!value) return;
+
+    if(value.includes("://")) {
+
+        document.getElementById("url").value = value;
+
+        document.querySelectorAll("nav button")[2].click();
+
+        checkPhishing();
+
+    }
+
+    else if(validDomain(value)) {
+
+        document.getElementById("domain").value = value;
+
+        document.querySelectorAll("nav button")[1].click();
+
+        checkWebsite();
+
+    }
+
+    else {
+
+        document.getElementById("ipAddress").value = value;
+
+        document.querySelectorAll("nav button")[3].click();
+
+        checkIP();
+
+    }
+
+}
+
+
+// HISTORY
+
+function clearHistory() {
+
+    if(confirm("Clear all saved history?")) {
+
+        historyData = [];
+
+        localStorage.removeItem("cybernex_history");
+
+        renderHistory();
+
+    }
+
+}
+
+renderHistory();
+
 </script>
-</body></html>
+
+</body>
+</html>
