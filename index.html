@@ -937,6 +937,25 @@ function clearHistory() {
 }
 
 renderHistory();
+const API_URL = "http://127.0.0.1:8000";
+
+async function scanTLS() {
+    const host = document.getElementById("host").value;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/tls?host=${encodeURIComponent(host)}`
+        );
+
+        const data = await response.json();
+
+        document.getElementById("results").textContent =
+            JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        alert("Backend connection failed!");
+    }
+}
 
 </script>
 
